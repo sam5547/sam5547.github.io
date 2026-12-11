@@ -41,75 +41,43 @@
   <section id="cas" class="case">
     <div class="case-meta"><span class="tag">Cincinnati Aerospace Society</span><span class="tag">Injector &amp; Igniter</span><span class="meta-date">Aug 2026 – Present</span></div>
     <h2 class="case-title">Augmented Spark Igniter for a 2,500 lbf LOX/Methane Engine</h2>
-    <p class="case-summary">Hephaestus is the Cincinnati Aerospace Society's second liquid rocket engine, designed, built, and tested by students. I work on its augmented spark igniter (ASI): a small gaseous oxygen/methane torch, lit by a spark plug, that lights the main chamber. I ran NASA CEA/Cantera sweeps of the igniter's mixture ratio and chamber pressure, and the igniter's material and manufacturing trade study. This work is preliminary, and the design is still in progress.</p>
+    <p class="case-summary">Hephaestus is the Cincinnati Aerospace Society's student-built liquid rocket engine. I work on its igniter: a small oxygen/methane torch, lit by a spark plug, that lights the main engine. The design is still in progress.</p>
 
     <div class="case-grid">
       <div class="case-main">
         <h3>The Engine</h3>
-        <p>Hephaestus is a big step up from the club's first engine, Eos. It is the team's design. My part is the igniter.</p>
         <div class="results" style="margin-top:1.25rem">
-          <div class="result"><strong>2,500 lbf</strong><span>Target thrust (11 kN), about 11× Eos</span></div>
-          <div class="result"><strong>500 psia</strong><span>Main chamber pressure</span></div>
-          <div class="result"><strong>LOX / CH₄</strong><span>Propellants, O/F 3.05</span></div>
-          <div class="result"><strong>10 s</strong><span>Burn, with regenerative cooling</span></div>
+          <div class="result"><strong>2,500 lbf</strong><span>Target thrust</span></div>
+          <div class="result"><strong>500 psia</strong><span>Chamber pressure</span></div>
+          <div class="result"><strong>LOX / CH₄</strong><span>Propellants</span></div>
+          <div class="result"><strong>10 s</strong><span>Burn time</span></div>
         </div>
 
-        <h3>Why the Igniter Is Hard</h3>
-        <p>The igniter doesn't just fire once. It keeps flowing through the whole 10 second main burn, so its walls have to survive a hot gas stream the entire time. Mixtures that light reliably with a spark also burn the hottest, and the stainless steel body loses strength quickly above about 1,100 K. The design has to balance lighting the engine against keeping the igniter from melting.</p>
+        <h3>The Problem</h3>
+        <p>The igniter stays lit for the whole 10 second burn. A hotter flame lights the engine more reliably, but too hot and the stainless steel igniter melts.</p>
 
-        <h3>Mixture Ratio &amp; Pressure Sweeps</h3>
-        <p>Using NASA CEA and Cantera in Python, I swept the igniter's oxygen-to-fuel ratio (O/F) and chamber pressure to see how much heat the torch delivers and how hot it runs. The igniter burns fuel-rich at about 650–700 psia, exhausting into the 500 psia main chamber.</p>
+        <h3>Performance Sweeps</h3>
+        <p>I used NASA CEA and Cantera in Python to sweep the igniter's oxygen-to-fuel ratio (O/F) and chamber pressure. The usable range turned out to be narrow: too little oxygen makes soot, too much passes the steel's temperature limit. Pressure barely changed the result.</p>
         <div class="results" style="margin-top:1.25rem">
-          <div class="result"><strong>~1,250 K</strong><span>Flame temperature at O/F 1.0, 700 psia</span></div>
-          <div class="result"><strong>O/F 1.46</strong><span>Where it reaches the 1,600 K stainless limit</span></div>
-          <div class="result"><strong>O/F &lt; 1.0</strong><span>Model predicts soot (solid carbon)</span></div>
+          <div class="result"><strong>O/F 1.0</strong><span>Below this: soot</span></div>
+          <div class="result"><strong>O/F 1.46</strong><span>Above this: too hot for steel (1,600 K)</span></div>
         </div>
-        <ul>
-          <li><strong>More oxygen, more heat, hotter walls:</strong> raising O/F gives more energy to light the main chamber, but flame temperature climbs fast, from about 1,250 K at O/F 1.0 to about 1,670 K at O/F 1.5.</li>
-          <li><strong>A narrow window:</strong> below O/F 1.0 the mixture is too fuel-rich and forms soot; above 1.46 it passes the team's 1,600 K stainless limit. That leaves roughly O/F 1.0 to 1.46.</li>
-          <li><strong>Mixture ratio matters more than pressure:</strong> across 650–700 psia, the O/F where it hits the limit barely moves (1.464 to 1.465).</li>
-        </ul>
+        <p>In the team's sensitivity study, I ran the case that doubled the igniter's flow (10% to 20% of engine flow). It only just worked, with too much flow to be practical, which points to cooling as the key open question.</p>
 
-        <h3>Sensitivity Study: Case 6</h3>
-        <p>The team is running a one-change-at-a-time sensitivity study on the igniter model to find a design that lights the main chamber without melting. I ran Case 6: doubling the igniter's share of total engine flow from 10% to 20%.</p>
-        <ul>
-          <li><strong>Result:</strong> at 700 psia, the torch heats the main propellant to the 1,100 K target starting at O/F 1.44, just under the stainless limit at O/F 1.46. The hotter 1,300 K and 1,400 K targets still hit the limit first.</li>
-          <li><strong>Takeaway:</strong> 20% of engine flow is too much to spend on an igniter, so more flow alone doesn't open a usable window. That points to cooling as the deciding design question.</li>
-        </ul>
-        <p style="color:var(--dim);font-size:.85rem">These are early screening numbers, not a final design: the model still uses liquid-propellant CEA inputs and assumes the igniter wall reaches the gas temperature.</p>
-
-        <h3>Material &amp; Manufacturing Trade Study</h3>
-        <p>I compared a machined 304L stainless body against a 3D-printed 316L body on the criteria that matter for an oxygen-fed torch:</p>
-        <div style="overflow-x:auto;margin-top:1.25rem">
-          <table class="trade">
-            <thead><tr><th>Criterion</th><th>Machined 304L</th><th>3D-printed 316L</th></tr></thead>
-            <tbody>
-              <tr><td>Hot strength</td><td>Known data; ~54% of room-temp yield at 427 °C</td><td>Varies by build; needs testing</td></tr>
-              <tr><td>Oxygen safety</td><td>Open bores, easy to clean</td><td>Trapped powder is an ignition risk</td></tr>
-              <tr><td>Wall heating</td><td>Low conductivity (~16 W/m·K) heats fast</td><td>Same, and rough walls heat faster</td></tr>
-              <tr><td>Welding</td><td>Welds easily (use 304L)</td><td>Harder, but printed-on mounts avoid welds</td></tr>
-              <tr><td>Inspection</td><td>Visual, easy</td><td>Needs CT scan for internal powder</td></tr>
-              <tr><td>Cost &amp; lead time</td><td>Low cost, stock on hand, changes in days</td><td>Outside vendor, weeks per revision</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul>
-          <li><strong>Recommendation:</strong> machined 304L as the baseline. The igniter is a simple shape, and machining is cheap, fast, and easy to clean and inspect for oxygen service.</li>
-          <li><strong>When printing wins:</strong> only if the igniter needs internal cooling passages or geometry a mill or lathe can't reach.</li>
-          <li><strong>Welded parts:</strong> 304 or 316 only. 303 machines nicely, but its added sulfur makes it crack when welded, so it is limited to bolt-on parts.</li>
-        </ul>
+        <h3>Material Trade Study</h3>
+        <p>I compared machining the igniter from 304L stainless against 3D printing it in 316L, and chose <strong>machined 304L</strong>: it's cheaper, faster to change, and easier to clean and inspect for oxygen use. Printing only makes sense if the igniter needs internal cooling channels.</p>
 
         <h3>What's Next</h3>
-        <p>The cooling decision, final igniter pressure, and a stress/thermal check and oxygen review still have to happen before anything is built.</p>
+        <p>Decide on cooling, then finalize the design before anything is built.</p>
       </div>
       <aside class="case-side">
         <div class="card">
           <h4 style="font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:.8rem">My Role</h4>
           <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem;color:var(--muted);font-size:.9rem;line-height:1.6">
             <li>Injector &amp; Igniter subteam</li>
-            <li>NASA CEA/Cantera O/F &amp; pressure sweeps</li>
-            <li>Sensitivity study, Case 6</li>
-            <li>Material &amp; manufacturing trade study</li>
+            <li>Performance sweeps</li>
+            <li>Sensitivity study case</li>
+            <li>Material trade study</li>
           </ul>
         </div>
         <div class="card">
