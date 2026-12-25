@@ -54,10 +54,10 @@
 
         <h3>Why It Matters</h3>
         <p>Rotating detonation combustion is being developed for next-generation pressure-gain propulsion. Unlike conventional combustors, an RDE sustains detonation waves that repeatedly travel around an annular chamber, creating intense high-frequency pressure and structural loading.</p>
-        <p>This research is part of an Office of Naval Research (ONR)-funded effort at UC's Gas Dynamics and Propulsion Laboratory. My work focuses on measuring how the combustor structure responds to that environment, using strain, vibration, pressure correlation, modal analysis, and high-speed signal processing. Understanding that structural response is important as rotating-detonation technology moves from laboratory combustors toward practical propulsion systems.</p>
+        <p>This research is part of an Office of Naval Research (ONR)-funded effort at UC's Gas Dynamics and Propulsion Laboratory. My work focuses on measuring how the combustor structure responds to that environment, using strain, vibration, pressure correlation, and high-speed signal processing. Understanding that structural response is important as rotating-detonation technology moves from laboratory combustors toward practical propulsion systems.</p>
 
         <h3>Approach</h3>
-        <p>I engineered a custom strain-measurement system for about $140 and ran modal FEA in SolidWorks to predict combustor natural frequencies and expected FFT peaks before testing. I then built a Python pipeline that converts 1 MHz strain-gauge data to microstrain, applies a Chebyshev Type II low-pass filter, and generates time-frequency spectrograms to compare structural response with chamber pressure.</p>
+        <p>I engineered a custom strain-measurement system for about $140, then built a Python pipeline that converts 1 MHz strain-gauge data to microstrain, applies a Chebyshev Type II low-pass filter, and generates time-frequency spectrograms to compare structural response with chamber pressure.</p>
         <p>Test failures drove repeated changes to shielding, grounding, amplifier placement, wiring, and high-temperature gauge bonding. The later aluminum enclosure came out of that iteration.</p>
 
         <h3>Results</h3>
@@ -65,7 +65,7 @@
           <div class="result"><strong>~$140</strong><span>Custom strain-measurement system cost</span></div>
           <div class="result"><strong>~98%</strong><span>Lower cost vs. a ~$10k conventional system</span></div>
           <div class="result"><strong>1 MHz</strong><span>Strain-gauge data processed in Python</span></div>
-          <div class="result"><strong>FEA → FFT</strong><span>Structural modes predicted before sensor testing</span></div>
+          <div class="result"><strong>Hot-fire</strong><span>Strain data captured on the combustor during RDE tests</span></div>
         </div>
       </div>
       <aside class="case-side">
